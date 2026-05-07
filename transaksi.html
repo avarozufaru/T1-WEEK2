@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VARO IT TOPUP - Transaksi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {font-family: 'Product Sans', 'Nunito', sans-serif; background-color: #EBF8FF; color: #0F172A; margin: 0; padding: 0; }
+        header {background-color: #D6EFFF; padding: 20px; text-align: center; border-bottom: 2px solid #B8E1FF; }
+        nav {background-color: #B8E1FF; padding: 15px; text-align: center; font-weight: bold; }
+        nav a {text-decoration: none; color: #0F172A; }
+        main {max-width: 700px; margin: 20px auto; padding: 20px; background-color: #FFFFFF; border-radius: 8px; border: 1px solid #B8E1FF; }
+        label {font-weight: bold; display: block; margin-top: 15px; margin-bottom: 5px; }
+        input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select { 
+            width: 100%; padding: 10px; border: 1px solid #B8E1FF; border-radius: 5px; box-sizing: border-box; 
+        }
+        .kotak-pilihan { 
+            display: inline-block; 
+            border: 1px solid #B8E1FF; border-radius: 5px; 
+            padding: 10px; margin: 5px 5px 0 0; 
+            background-color: #F8FCFF; 
+            width: 30%;
+            text-align: center; box-sizing: border-box; 
+        }
+        .kotak-bayar {width: 45%;}
+        .btn-submit { 
+            background-color: #2563EB; color: white; 
+            padding: 15px; cursor: pointer; 
+            border: none; border-radius: 5px; 
+            font-weight: bold; font-size: 16px; 
+            width: 100%; 
+            margin-top: 25px; 
+        }
+        
+        footer {background-color: #0F172A; color: #FFFFFF; text-align: center; padding: 20px; margin-top: 30px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 style="margin-bottom: 5px;">Halaman Pembayaran</h1>
+        <p style="margin-top: 0;">Lengkapi data di bawah ini untuk memproses pesanan.</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Kembali ke Beranda</a>
+    </nav>
+
+    <main>
+        <form action="#" method="POST">
+            <section>
+                <h2>1. Data Akun</h2>
+                <label for="userid">User ID:</label>
+                <input type="text" id="userid" name="userid" placeholder="Masukkan ID Game Anda" required>
+                
+                <label for="zona">Zona / Negara:</label>
+                <select id="zona" name="zona">
+                    <option value="indo">Indonesia (+62)</option>
+                    <option value="malay">Malaysia (+60)</option>
+                    <option value="singapore">Singapura (+65)</option>
+                </select>
+            </section>
+
+            <section>
+                <h2>2. Pilih Nominal</h2>
+                <label>Nominal Diamonds:</label>
+                <div class="kotak-pilihan">
+                    <input type="radio" id="dm50" name="nominal" value="50" required><br>
+                    <b>50 Diamonds</b><br>Rp 10.000
+                </div>
+                <div class="kotak-pilihan">
+                    <input type="radio" id="dm100" name="nominal" value="100"><br>
+                    <b>100 Diamonds</b><br>Rp 20.000
+                </div>
+                <div class="kotak-pilihan">
+                    <input type="radio" id="dm150" name="nominal" value="150"><br>
+                    <b>150 Diamonds</b><br>Rp 30.000
+                </div>
+                <div class="kotak-pilihan">
+                    <input type="radio" id="dm200" name="nominal" value="200"><br>
+                    <b>200 Diamonds</b><br>Rp 40.000
+                </div>
+                <div class="kotak-pilihan">
+                    <input type="radio" id="dm250" name="nominal" value="250"><br>
+                    <b>250 Diamonds</b><br>Rp 50.000
+                </div>
+
+                <label for="qty">Kuantitas Beli (Kelipatan):</label>
+                <input type="number" id="qty" name="qty" min="1" max="10" value="1">
+            </section>
+
+            <section>
+                <h2>3. Metode Pembayaran</h2>
+                <div class="kotak-pilihan kotak-bayar">
+                    <input type="radio" id="qris" name="bayar" value="qris" required><br>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSS62tAmU9zuHFa4U8WGdURA2w_J3CUeuIJKg&s" alt="Logo QRIS" style="width: 70px; margin: 5px 0;"><br>
+                    <b>QRIS Auto</b>
+                </div>
+                
+                <div class="kotak-pilihan kotak-bayar">
+                    <input type="radio" id="bca" name="bayar" value="bca"><br>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2wbDywXbqudWdeQy6fTm15quI4Ks3O8Z3eQ&s" alt="Logo BCA" style="width: 70px; margin: 5px 0;"><br>
+                    <b>Transfer BCA</b>
+                </div>
+            </section>
+
+            <section>
+                <h2>4. Informasi Kontak & Promo</h2>
+                
+                <label for="email">Email (Untuk bukti pembayaran):</label>
+                <input type="email" id="email" name="email" placeholder="contoh@email.com" required>
+
+                <label for="wa">Nomor WhatsApp:</label>
+                <input type="tel" id="wa" name="wa" placeholder="Contoh: 081234567890" required>
+
+                <label for="promo">Kode Promo (Opsional):</label>
+                <input type="text" id="promo" name="promo" placeholder="Masukkan kode diskon jika ada">
+            </section>
+
+            <input type="submit" class="btn-submit" value="BAYAR SEKARANG">
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 VARO IT TOPUP<br>Dibuat oleh <strong>Jauda Avaro Zufaru</strong> (F1D02410059)</p>
+        <p><em>Tugas Pemrograman Web HTML5 Pemoela</em></p>
+    </footer>
+
+</body>
+</html>
